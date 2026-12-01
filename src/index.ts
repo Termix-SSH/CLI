@@ -40,6 +40,10 @@ program
   .option("-q, --quiet", "Print only ids, one per line")
   .option("--no-color", "Disable coloured output")
   .option("--insecure", "Skip TLS certificate verification")
+  .option(
+    "--ca-file <path>",
+    "Trust the root certificates in this PEM file too (TERMIX_CA_FILE)",
+  )
   .showSuggestionAfterError();
 
 program.hook("preAction", (thisCommand) => {

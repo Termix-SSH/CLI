@@ -21,6 +21,8 @@ export interface CliConfig {
   /** Username recorded at login time (informational). */
   username?: string;
   insecureTls: boolean;
+  /** PEM file with extra root certificates (TERMIX_CA_FILE). */
+  caFile?: string;
   requestTimeoutMs: number;
 }
 
@@ -222,6 +224,7 @@ export function resolveConfig(
     apiKey,
     username: stored?.username,
     insecureTls: env.TERMIX_INSECURE_TLS === "true",
+    caFile: env.TERMIX_CA_FILE || undefined,
     requestTimeoutMs: timeoutMs,
   };
 }
