@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.0
+
+### Added
+
+- `--ca-file` and `TERMIX_CA_FILE` trust the root certificates in a PEM file, for servers that use their own CA
+
 ## 1.3.2
 
 ### Fixed

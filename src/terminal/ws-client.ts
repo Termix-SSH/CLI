@@ -1,6 +1,7 @@
 import WebSocket from "ws";
 import { resolveWebSocketUrl } from "../core/services.js";
 import type { CliConfig } from "../core/config.js";
+import { tlsOptions } from "../core/tls.js";
 import { featureDisabled, featureMissing } from "../core/plugins.js";
 
 /** Messages the server sends. Only the ones the CLI acts on are named. */
@@ -93,7 +94,7 @@ export class TerminalSocket {
     return new Promise<WebSocket>((resolve, reject) => {
       const ws = new WebSocket(url, {
         headers: { Authorization: `Bearer ${this.token}` },
-        rejectUnauthorized: !this.config.insecureTls,
+        ...tlsOptions(this.config),
         handshakeTimeout: this.config.requestTimeoutMs,
       });
 

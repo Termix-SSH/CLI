@@ -1,5 +1,6 @@
 import axios, { type AxiosInstance, type Method } from "axios";
 import https from "node:https";
+import { tlsOptions } from "./tls.js";
 import { setTimeout as sleep } from "node:timers/promises";
 import type { CliConfig } from "./config.js";
 import { getBearer } from "./auth.js";
@@ -70,9 +71,10 @@ export class TermixClient {
     this.instance = axios.create({
       baseURL: this.config.url,
       timeout: this.config.requestTimeoutMs,
-      httpsAgent: this.config.insecureTls
-        ? new https.Agent({ rejectUnauthorized: false })
-        : undefined,
+      httpsAgent:
+        this.config.insecureTls || this.config.caFile
+          ? new https.Agent(tlsOptions(this.config))
+          : undefined,
       maxRedirects: 0,
       // We handle non-2xx ourselves for uniform error mapping.
       validateStatus: () => true,
@@ -255,7 +257,8 @@ function connectionMessage(error: unknown): string {
     case "DEPTH_ZERO_SELF_SIGNED_CERT":
     case "SELF_SIGNED_CERT_IN_CHAIN":
     case "UNABLE_TO_VERIFY_LEAF_SIGNATURE":
-      return "TLS certificate could not be verified. Set TERMIX_INSECURE_TLS=true to trust it anyway.";
+    case "UNABLE_TO_GET_ISSUER_CERT_LOCALLY":
+      return "TLS certificate could not be verified. If the server uses your own CA, set TERMIX_CA_FILE to its certificate. TERMIX_INSECURE_TLS=true skips the check.";
     default:
       return error instanceof Error ? error.message : String(error);
   }

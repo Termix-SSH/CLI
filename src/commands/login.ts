@@ -43,6 +43,7 @@ function bareClient(
   const config: CliConfig = {
     url: url.replace(/\/+$/, ""),
     insecureTls: insecure || process.env.TERMIX_INSECURE_TLS === "true",
+    caFile: process.env.TERMIX_CA_FILE || undefined,
     requestTimeoutMs: 60000,
     ...(token ? { token } : {}),
   };

@@ -13,6 +13,7 @@ export interface GlobalFlags {
   quiet?: boolean;
   color?: boolean;
   insecure?: boolean;
+  caFile?: string;
 }
 
 /**
@@ -48,6 +49,9 @@ export function applyGlobalFlags(flags: GlobalFlags): void {
   });
   if (flags.insecure) {
     process.env.TERMIX_INSECURE_TLS = "true";
+  }
+  if (flags.caFile) {
+    process.env.TERMIX_CA_FILE = flags.caFile;
   }
 }
 
