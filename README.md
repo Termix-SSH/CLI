@@ -24,7 +24,9 @@
 
 ## Overview
 
-The Termix CLI talks to your [Termix](https://github.com/Termix-SSH/Termix) server, so you can use it from a terminal and in your own scripts. It works with Termix 2.9 and newer. Commands for terminals, files, tunnels, Docker, fleets, snippets and alerts need the matching plugin turned on in Termix, and `termix plugins` shows what your server has.
+> The Termix CLI is retired and no longer maintained. It still works with Termix up to 26.12.1, but it won't be updated for new versions. Use the Termix API instead: make an API key in Settings, Account and send it as Authorization: Bearer <key>. The API is documented at https://docs.termix.site/api.
+
+The Termix CLI talks to your [Termix](https://github.com/Termix-SSH/Termix) server, so you can use it from a terminal and in your own scripts. It works with Termix 2.9 up to 26.12.1. Commands for terminals, files, tunnels, Docker, fleets, snippets and alerts need the matching plugin turned on in Termix, and `termix plugins` shows what your server has.
 
 <br />
 
@@ -40,6 +42,18 @@ The Termix CLI talks to your [Termix](https://github.com/Termix-SSH/Termix) serv
 - API keys and host enrollment for scripts, CI and AI agents
 - `termix api` for any route, including plugin routes the CLI has no command for yet
 - Table output on a terminal, JSON when piped, with documented exit codes
+
+<br />
+
+## Use the API instead
+
+Make an API key in Settings, Account, then send it with each request:
+
+```bash
+curl -H "Authorization: Bearer $TERMIX_API_KEY" https://termix.example.com/host/db/host
+```
+
+Every route the CLI used is in the [API docs](https://docs.termix.site/api). `termix api` sends the same requests, so its output shows the route behind a command.
 
 <br />
 
@@ -111,7 +125,7 @@ For a paid sponsor spot, email [mail@termix.site](mailto:mail@termix.site).
 
 ## Support
 
-Bugs and ideas for the CLI go in this repo: [report a bug](https://github.com/Termix-SSH/CLI/issues/new?template=bug_report.yml) or [request a feature](https://github.com/Termix-SSH/CLI/issues/new?template=feature_request.yml). Problems with the Termix server or a plugin go in the [Termix repo](https://github.com/Termix-SSH/Termix/issues/new/choose) or that plugin's repo. Not sure where it goes? Open it in Termix and it will be moved.
+The CLI gets no more fixes or features. Problems with the Termix server go in the [Termix repo](https://github.com/Termix-SSH/Termix/issues/new/choose).
 
 Add as much detail as you can, in English if possible.
 

@@ -1,6 +1,6 @@
 # Contributing
 
-The Termix CLI is the command line client for [Termix](https://github.com/Termix-SSH/Termix), self-hosted, plugin-based server management.
+The Termix CLI was the command line client for [Termix](https://github.com/Termix-SSH/Termix). It is retired and no longer maintained, so changes here are not being accepted.
 
 ## Prerequisites
 
@@ -109,4 +109,4 @@ Then fix `src/api/endpoints.ts` for any route that moved. A few routes are regis
 
 ## Support
 
-Bugs and ideas for the CLI go in [this repo](https://github.com/Termix-SSH/CLI/issues/new/choose). Add as much detail as you can, in English if possible. You can also ask in the [Discord](https://discord.gg/jVQGdvHDrf) server.
+Problems with the Termix server go in the [Termix repo](https://github.com/Termix-SSH/Termix/issues/new/choose). You can also ask in the [Discord](https://discord.gg/jVQGdvHDrf) server.
